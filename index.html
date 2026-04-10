@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gateway to ASEAN Preview</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #0c2f57;
+        --teal: #0fb8b7;
+        --bg: #f5f8fb;
+        --card: rgba(255, 255, 255, 0.92);
+        --line: rgba(12, 47, 87, 0.12);
+        --text: #15304a;
+        --muted: #5c7288;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(15, 184, 183, 0.14), transparent 30%),
+          linear-gradient(180deg, #f8fbfd 0%, var(--bg) 100%);
+      }
+
+      .shell {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+        color: var(--navy);
+      }
+
+      .brand p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--navy), var(--teal));
+        box-shadow: 0 10px 24px rgba(12, 47, 87, 0.14);
+      }
+
+      .button-secondary {
+        color: var(--navy);
+        background: #fff;
+        border-color: rgba(12, 47, 87, 0.16);
+      }
+
+      .frame-wrap {
+        padding: 20px;
+      }
+
+      .frame-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: 0 18px 50px rgba(12, 47, 87, 0.08);
+      }
+
+      iframe {
+        display: block;
+        width: 100%;
+        height: calc(100vh - 134px);
+        border: 0;
+        background: #fff;
+      }
+
+      .fallback {
+        display: none;
+        padding: 32px 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      noscript .fallback {
+        display: block;
+      }
+
+      @media (max-width: 720px) {
+        .topbar {
+          padding: 16px;
+        }
+
+        .brand h1 {
+          font-size: 19px;
+        }
+
+        .frame-wrap {
+          padding: 14px;
+        }
+
+        iframe {
+          height: calc(100vh - 178px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Gateway to ASEAN</h1>
+          <p>本地预览入口。默认打开中文首页，可切换到英文页或直接新窗口打开。</p>
+        </div>
+        <div class="actions">
+          <a class="button button-primary" href="http://localhost:3000/zh" target="_blank" rel="noreferrer">打开中文首页</a>
+          <a class="button button-secondary" href="http://localhost:3000/en" target="_blank" rel="noreferrer">打开英文首页</a>
+        </div>
+      </header>
+
+      <main class="frame-wrap">
+        <div class="frame-card">
+          <iframe
+            title="Gateway to ASEAN homepage preview"
+            src="http://localhost:3000/zh"
+            loading="eager"
+            referrerpolicy="no-referrer"
+          ></iframe>
+          <noscript>
+            <div class="fallback">
+              当前浏览器禁用了 JavaScript。请直接打开
+              <a href="http://localhost:3000/zh">http://localhost:3000/zh</a>
+              查看页面。
+            </div>
+          </noscript>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
